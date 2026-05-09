@@ -1,0 +1,74 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "rich_text_NHb3xF": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_cjqiBp": {
+          "type": "heading",
+          "settings": {
+            "heading": "CONTACT US",
+            "heading_size": "h1"
+          }
+        },
+        "text_t3TGTx": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": ""
+          }
+        },
+        "button_da8cfb": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "",
+            "button_link": "",
+            "button_style_1": "solid",
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "heading_cjqiBp",
+        "text_t3TGTx",
+        "button_da8cfb"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-ae3e9cb3-d88b-4365-9efe-4fba71eacb8f",
+        "full_width": true,
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
+    "contact_form_TQQ3Yn": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "CONTACT FORM",
+        "heading_size": "h1",
+        "textarea": "<p>Have any questions or comments? Feel free to contact us! Please allow us 1-2 business days to get back to you :) In the meantime, check our</p>",
+        "color_scheme": "",
+        "button_style": "solid",
+        "padding_top": 80,
+        "padding_bottom": 40
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_NHb3xF",
+    "contact_form_TQQ3Yn"
+  ]
+}

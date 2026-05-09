@@ -1,0 +1,421 @@
+{{ 'component-lookbook-card.aio.min.css' | asset_url | stylesheet_tag }}
+{{ 'section-lookbook-card-slider.aio.min.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'lookbook-icon.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'lookbook-card-slider.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.50 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.50 | round: 0 }}px;
+  }
+
+  #section-{{ section.id }} .lookbook-card-slider .lookbook-slider .slider-wrap .swiper-pagination-bullet.swiper-pagination-bullet-active:after {
+    background-color: {{ section.settings.pagination_active_color }};
+  }
+  #section-{{ section.id }} .lookbook-card-slider .lookbook-slider .slider-wrap .swiper-pagination-bullet.swiper-pagination-bullet {
+    background-color: {{ section.settings.pagination_color }};
+  }
+
+  @media screen and (min-width: 990px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div id="section-{{ section.id }}" class="section--lookbook-slider gradient color-{{ section.settings.color_scheme }}">
+  <div class="lookbook-slider-wrapper section__wrapper {% if section.settings.layout == 'grid' %}page-width{% else %}full-width{% endif %} isolate{% if section.settings.title == blank %} no-heading{% endif %} section-{{ section.id }}-padding">
+    <div class="section__header section__header--vertical medium-hide large-up-hide title-wrapper title-wrapper--no-top-margin {{ section.settings.heading_alignment }}" style="justify-content: {{ section.settings.heading_alignment }};">
+      {%- unless section.settings.heading == blank -%}
+        <h2 id="SectionHeading-{{ section.id }}" class="main-title title inline-richtext {{ section.settings.heading_size }}">{{ section.settings.heading }}</h2>
+      {%- endunless -%}
+      {%- unless section.settings.description == blank -%}
+        <div class="main-title-description rte">{{ section.settings.description }}</div>
+      {%- endunless -%}
+    </div>
+    <lookbook-card-slider class="lookbook-card-slider lookbook-card-slider-2-cols lookbook-card-slider-image-{{- section.settings.image_position -}}" data-items="2" data-calc-button-position="true" style="--swiper-navigation-top-offset: 350px;">
+      <div class="col-lookbook-card">
+        <div class="col-lookbook-card-wrap">
+          <div class="lookbook-card">
+            <div class="lookbook-card-media">
+              <div class="media-wrapper {% if section.settings.image != null %}placeholder{% endif %}" style="--aspect-ratio:3/4;">
+                {% if section.settings.image != null %}
+                  <img
+                    srcset="
+                      {%- if section.settings.image.width >= 375 -%}{{ section.settings.image | image_url: width: 375 }} 375w,{%- endif -%}
+                      {%- if section.settings.image.width >= 550 -%}{{ section.settings.image | image_url: width: 550 }} 550w,{%- endif -%}
+                      {%- if section.settings.image.width >= 750 -%}{{ section.settings.image | image_url: width: 750 }} 750w,{%- endif -%}
+                      {%- if section.settings.image.width >= 1024 -%}{{ section.settings.image | image_url: width: 1024 }} 1024w,{%- endif -%}
+                      {%- if section.settings.image.width >= 1500 -%}{{ section.settings.image | image_url: width: 1500 }} 1500w,{%- endif -%}
+                    "
+                    src="{{ section.settings.image | image_url: width: 1500 }}"
+                    alt="{{ section.settings.image.alt | escape }}"
+                    height="{{ section.settings.image.height }}"
+                    width="{{ section.settings.image.width }}"
+                    loading="lazy"
+                    fetchpriority="low"
+                    class="motion-reduce" 
+                    is="image-lazy"
+                  >
+                {% else %}
+                  {{ 'collection-1' | placeholder_svg_tag }}
+                {% endif %}
+              </div>
+            </div>
+            {% for block in section.blocks %}
+              <lookbook-icon 
+                class="lookbook-card__annotation lookbook-card__annotation--slider{% if forloop.index0 == 0 or forloop.index0 == 1 %} is-visible{% endif %}" 
+                style="--top: {{ block.settings.vertical_alignment }}%; --left: {{ block.settings.horizontal_alignment }}%;" 
+                data-id="product_{{ block.id }}" 
+                data-index="{{- forloop.index0 -}}"
+              >
+                <div class="lookbook-card__pin lookbook-card__pin--{{- section.settings.hotspot_color -}}">
+                  <span class="lookbook-card__pin-icon"></span>
+                </div>
+              </lookbook-icon>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      <div class="col-lookbook-slider">
+        <div class="lookbook-slider" style="--items-count: 2;--items-gap: 10px;--item-width: 345px;">
+          <div class="section__header section__header--vertical small-hide title-wrapper title-wrapper--no-top-margin {{ section.settings.heading_alignment }}" style="justify-content: {{ section.settings.heading_alignment }};">
+            {%- unless section.settings.heading == blank -%}
+              <h2 id="SectionHeading-{{ section.id }}" class="main-title title inline-richtext {{ section.settings.heading_size }}">{{ section.settings.heading }}</h2>
+            {%- endunless -%}
+            {%- unless section.settings.description == blank -%}
+              <div class="main-title-description rte">{{ section.settings.description }}</div>
+            {%- endunless -%}
+          </div>
+          <div class="slider-container">
+            <div class="slider-wrap slider-controls--grouped-mobile slider-controls--below">
+              <grid-list class="lookbook-slider-grid-list">
+                <div class="lookbook-slider__products swiper-container swiper" style="--column-gap: 1rem;">
+                  <div class="swiper-wrapper f-grid grid">
+                    {% for block in section.blocks %}
+                      <div class="grid__item f-column swiper-slide" data-swiper-slide-index="{{- forloop.index0 -}}">
+                        {% assign product = block.settings.product %}
+                        {% if  product and product != empty %}
+                          {% render 'card-product-lookbook',
+                            card_product: product,
+                            media_aspect_ratio: 'adapt',
+                            image_shape: 'default',
+                            show_secondary_image: false,
+                            show_vendor: false,
+                            show_rating: false,
+                            skip_styles: false,
+                            section_id: section.id,
+                            quick_add: 'standard'
+                          %}
+                          {% comment %}
+                          <div class="product-card">
+                            <div class="product-card__wrapper">
+                              <div class="product-card__image-wrapper" style="--aspect-ratio: 1/1;">
+                                <a
+                                  href="{{ product.url | within: collection }}"
+                                  class="full-unstyled-link"
+                                >
+                                  {%- if product.featured_media -%}
+                                    <div class="media-wrapper" style="--aspect-ratio: 1/1;">
+                                      <img 
+                                        src="{{ product.featured_media | image_url: width: 750 }}" 
+                                        alt="{{ product.title }}" 
+                                        srcset="
+                                          {%- if product.featured_media.width >= 165 -%}{{ product.featured_media | image_url: width: 165 }} 165w,{%- endif -%}
+                                          {%- if product.featured_media.width >= 375 -%}{{ product.featured_media | image_url: width: 375 }} 375w,{%- endif -%}
+                                          {%- if product.featured_media.width >= 550 -%}{{ product.featured_media | image_url: width: 550 }} 550w,{%- endif -%}
+                                          {%- if product.featured_media.width >= 750 -%}{{ product.featured_media | image_url: width: 750 }} 750w,{%- endif -%}
+                                          {%- if product.featured_media.width >= 1024 -%}{{ product.featured_media | image_url: width: 1024 }} 1024w,{%- endif -%}
+                                          {%- if product.featured_media.width >= 1500 -%}{{ product.featured_media | image_url: width: 1500 }} 1500w,{%- endif -%}
+                                        " 
+                                        width="{{ product.featured_media.width }}"
+                                        height="{{ product.featured_media.height }}"
+                                        loading="lazy" 
+                                        fetchpriority="low" 
+                                        class="motion-reduce" 
+                                        is="image-lazy"
+                                      >
+                                    </div>
+                                  {%- endif -%}
+                                </a>
+                              </div>
+                              <div class="product-card__info">
+                                <h3 class="product-card__title card__heading h4">
+                                  <a
+                                    href="{{ product.url | within: collection  }}"
+                                    class="full-unstyled-link"
+                                  >
+                                    {{ product.title | escape }}
+                                  </a>
+                                </h3>
+                                {% render 'price', product: product, price_class: '', show_compare_at_price: true %}
+                              </div>
+                            </div>
+                          </div>
+                          {% endcomment %}
+                        {% else %}
+                          {% liquid
+                            assign ridx = forloop.rindex
+                            case ridx
+                              when 5
+                                assign ridx = 1
+                              when 6
+                                assign ridx = 2
+                            endcase
+                          %}
+                          {%- assign placeholder_image = 'product-' | append: ridx -%}
+                          {% render 'card-product-lookbook',
+                            show_vendor: false,
+                            media_aspect_ratio: 'adapt',
+                            image_shape: 'default',
+                            placeholder_image: placeholder_image
+                          %}
+                        {% endif %}
+                      </div>
+                    {% endfor %}
+                  </div>
+                </div>
+              </grid-list>
+              <div class="slider-controls--group">
+                <div class="slider-controls">
+                  <button class="swiper-button swiper-button-prev" name="previous">
+                    {{ 'icon-slider-prev.svg' | inline_asset_content }}
+                  </button>
+                  <button class="swiper-button swiper-button-next" name="next">
+                    {{ 'icon-slider-next.svg' | inline_asset_content }}
+                  </button>
+                  <div class="swiper-pagination-counter">
+                    <span class="swiper-pagination-current"></span>/<span class="swiper-pagination-total"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-pagination swiper-pagination-bullets-animate"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </lookbook-card-slider>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.lookbook-card-slider.name",
+  "tag": "section",
+  "class": "section section-lookbook-card-slider",
+  "max_blocks": 6,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "options": [
+        {
+          "value": "full_bleed",
+          "label": "t:sections.all.layout.options__1.label"
+        },
+        {
+          "value": "grid",			  
+          "label": "t:sections.all.layout.options__2.label"
+        }
+      ],
+      "default": "grid",
+      "label": "t:sections.all.layout.label"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "t:sections.lookbook-card-slider.settings.heading.default",
+      "label": "t:sections.lookbook-card-slider.settings.heading.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "t:sections.collapsible_content.settings.heading_alignment.label",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.collapsible_content.settings.heading_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.collapsible_content.settings.heading_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.collapsible_content.settings.heading_alignment.options__3.label"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h0",
+          "label": "t:sections.all.heading_size.options__3.label"
+        }
+      ],
+      "default": "h1",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:sections.lookbook-card-slider.settings.description.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.lookbook-card-slider.settings.image.label"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.lookbook-card-slider.settings.image_position.options__1.label"
+        },
+        {
+          "value": "right",			  
+          "label": "t:sections.lookbook-card-slider.settings.image_position.options__2.label"
+        }
+      ],
+      "default": "left",
+      "label": "t:sections.lookbook-card-slider.settings.image_position.label"
+    },
+    {
+      "type": "select",
+      "id": "hotspot_color",
+      "options": [
+        {
+          "value": "light",
+          "label": "t:sections.lookbook-card-slider.settings.hotspot_color.options__1.label"
+        },
+        {
+          "value": "dark",			  
+          "label": "t:sections.lookbook-card-slider.settings.hotspot_color.options__2.label"
+        }
+      ],
+      "default": "dark",
+      "label": "t:sections.lookbook-card-slider.settings.hotspot_color.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "background-1"
+    },
+    {
+      "type": "color",
+      "id": "pagination_active_color",
+      "default": "#000000",
+      "label": "t:sections.lookbook-card-slider.settings.pagination_active_color.label"
+    },
+    {
+      "type": "color",
+      "id": "pagination_color",
+      "default": "#D9D9D9",
+      "label": "t:sections.lookbook-card-slider.settings.pagination_color.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 50
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "t:sections.lookbook-card-slider.blocks.product.name",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.lookbook-card-slider.blocks.product.settings.product.label"
+        },
+        {
+          "type": "range",
+          "id": "vertical_alignment",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "default": 9,
+          "unit": "%",
+          "label": "t:sections.lookbook-card-slider.blocks.product.settings.vertical_alignment.label"
+        },
+        {
+          "type": "range",
+          "id": "horizontal_alignment",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "default": 63,
+          "unit": "%",
+          "label": "t:sections.lookbook-card-slider.blocks.product.settings.horizontal_alignment.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.lookbook-card-slider.presets.name",
+      "blocks": [
+        {
+          "type": "product",
+          "settings": {
+            "vertical_alignment": 45,
+            "horizontal_alignment": 30
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "vertical_alignment": 50,
+            "horizontal_alignment": 70
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "vertical_alignment": 62,
+            "horizontal_alignment": 43
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

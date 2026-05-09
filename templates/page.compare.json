@@ -1,0 +1,76 @@
+{
+  "wrapper": "section#compare.compare",
+  "sections": {
+    "rich_text_GGQkrD": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_FHJyrH": {
+          "type": "heading",
+          "settings": {
+            "heading": "Compare",
+            "heading_size": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_FHJyrH"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "background-1",
+        "full_width": true,
+        "padding_top": 52,
+        "padding_bottom": 0
+      }
+    },
+    "main": {
+      "type": "compare-template",
+      "settings": {}
+    },
+    "divider_NMQWAQ": {
+      "type": "divider",
+      "name": "t:sections.divider.presets.name",
+      "settings": {
+        "border_color": "#FFFFFF",
+        "color_scheme": "",
+        "full_width": false,
+        "margin_top": 52,
+        "margin_bottom": 0
+      }
+    },
+    "17655212021a825559": {
+      "type": "apps",
+      "blocks": {
+        "storefaq_app_faq_block_TjnPJe": {
+          "type": "shopify://apps/storefaq/blocks/app-faq-block/dc9cece5-2ed3-4be3-b050-3177694a942b",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "storefaq_app_faq_block_TjnPJe"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "divider_AqEi97": {
+      "type": "divider",
+      "name": "t:sections.divider.presets.name",
+      "settings": {
+        "border_color": "#FFFFFF",
+        "color_scheme": "",
+        "full_width": false,
+        "margin_top": 0,
+        "margin_bottom": 52
+      }
+    }
+  },
+  "order": [
+    "rich_text_GGQkrD",
+    "main",
+    "divider_NMQWAQ",
+    "17655212021a825559",
+    "divider_AqEi97"
+  ]
+}

@@ -1,0 +1,133 @@
+{{ 'scrolling-text.aio.min.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.50 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.60 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} scrolling-text scrolling-text-uppercase--false section-spacing section-spacing--disable-top section-spacing--disable-bottom height-auto section-{{ section.id }}-padding" id="scrolling-text-template{{ section.id }}">
+  <div class="scrolling-text--inner direction-{{ section.settings.slider_scroll }}" style="--marquee-speed: {{ section.settings.slider_speed }}s">
+    {%- for i in (1..11) -%}
+      <div class="scrolling-text--item-wrap">
+        {%- for block in section.blocks -%}
+          <div class="scrolling-text--item outline-text--{{ block.settings.outline-text }}">
+            <span>{{ block.settings.text }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{%- style -%}
+  .section-{{ section.id }}-padding .scrolling-text--item span { font-size: {{ section.settings.font_size }}px; line-height: calc({{ section.settings.font_size | plus: 12 }} / {{section.settings.font_size}});}
+{%- endstyle -%}
+
+
+{% schema %}
+  {
+    "name": "Scrolling Text",
+    "settings": [
+      {
+        "type": "select",
+        "id": "slider_scroll",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "left",
+        "label": "Slider Scroll"
+      },
+      {
+        "type": "range",
+        "id": "font_size",
+        "min": 50,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label":"Font Size",
+        "default": 50
+      },
+      {
+        "type": "range",
+        "id": "slider_speed",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "s",
+        "label":"Slider Speed",
+        "default": 30
+      },
+      {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "label": "t:sections.all.colors.label",
+        "default": "scheme-1"
+      },
+      {
+        "type": "header",
+        "content": "t:sections.all.padding.section_padding_heading"
+      },
+      {
+        "type": "range",
+        "id": "padding_top",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "label": "t:sections.all.padding.padding_top",
+        "default": 40
+      },
+      {
+        "type": "range",
+        "id": "padding_bottom",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "label": "t:sections.all.padding.padding_bottom",
+        "default": 52
+      }
+    ],
+    "blocks": [
+    {
+      "type":"text",
+      "name":"Scrolling Text",
+      "settings": [
+        {
+          "type":"text",
+          "id":"text",          
+          "label":"Text"
+        },
+        {
+          "type":"checkbox",
+          "id":"outline-text",
+          "label":"Outline Text"
+        }
+      ]
+    }
+    ],
+    "presets": [
+    {
+      "name": "Scrolling Text"
+    }
+  ]
+  }
+{% endschema %}
+
+{% javascript %}
+{% endjavascript %}

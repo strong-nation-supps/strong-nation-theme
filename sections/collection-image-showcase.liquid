@@ -1,0 +1,306 @@
+{{ 'section-collection-image-showcase.aio.min.css' | asset_url | stylesheet_tag: preload: true }}
+<script src="{{ 'collection-image-showcase.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.50 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.50 | round: 0 }}px;
+  }
+  .cis__link[aria-selected=true] {
+    color: {{ section.settings.tab_active_color }};
+  }
+
+  @media screen and (min-width: 990px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div id="section-{{ section.id }}" class="section--collection-image-showcase gradient color-{{ section.settings.color_scheme }}">
+  <div class="collection-image-showcase-wrapper {% if section.settings.layout == 'grid' %}page-width{% else %}full-width{% endif %} isolate{% if section.settings.title == blank %} no-heading{% endif %} section-{{ section.id }}-padding">
+    <collection-image-showcase class="cis" data-section-id="{{ section.id }}">
+      {%- for block in section.blocks -%}
+        <div id="tab-collection_{{- block.id -}}" class="cis__images {% if forloop.first %}active{% endif %}" role="tabpanel" tabindex="0" data-index="{{ forloop.index0 }}" {% unless forloop.first %}hidden{% endunless %}>
+          
+          <!-- IMAGE 1 -->
+          <div class="cis__image image-1 media-mover">
+            <a href="{% if block.settings.collection %}{{ block.settings.collection.url }}{% else %}#{% endif %}" 
+               class="media-wrapper{% if block.settings.first_image == null %} placeholder{% endif %}" 
+               style="--aspect-ratio: 49/68;--aspect-ratio-mobile: 109/134">
+              
+              {% if block.settings.first_image != null %}
+                <img
+                  src="{{ block.settings.first_image | image_url: width: 1500 }}"
+                  alt="{{ block.settings.first_image.alt | escape }}"
+                  height="{{ block.settings.first_image.height }}"
+                  width="{{ block.settings.first_image.width }}"
+                  loading="lazy"
+                  class="motion-reduce"
+                  is="image-lazy"
+                >
+              {% else %}
+                {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {% endif %}
+            </a>
+          </div>
+
+          <!-- IMAGE 2 -->
+          <div class="cis__image image-2 media-mover-reverse">
+            <a href="{% if block.settings.collection %}{{ block.settings.collection.url }}{% else %}#{% endif %}" 
+               class="media-wrapper{% if block.settings.second_image == null %} placeholder{% endif %}" 
+               style="--aspect-ratio: 3/4;--aspect-ratio-mobile: 109/134">
+              
+              {% if block.settings.second_image != null %}
+                <img
+                  src="{{ block.settings.second_image | image_url: width: 1500 }}"
+                  alt="{{ block.settings.second_image.alt | escape }}"
+                  height="{{ block.settings.second_image.height }}"
+                  width="{{ block.settings.second_image.width }}"
+                  loading="lazy"
+                  class="motion-reduce"
+                  is="image-lazy"
+                >
+              {% else %}
+                {{ 'product-2' | placeholder_svg_tag: 'placeholder-svg' }}
+              {% endif %}
+            </a>
+          </div>
+
+          <!-- IMAGE 3 -->
+          <div class="cis__image image-3 media-mover">
+            <a href="{% if block.settings.collection %}{{ block.settings.collection.url }}{% else %}#{% endif %}" 
+               class="media-wrapper{% if block.settings.third_image == null %} placeholder{% endif %}" 
+               style="--aspect-ratio: 4/2.8375;--aspect-ratio-mobile: 109/134">
+              
+              {% if block.settings.third_image != null %}
+                <img
+                  src="{{ block.settings.third_image | image_url: width: 1500 }}"
+                  alt="{{ block.settings.third_image.alt | escape }}"
+                  height="{{ block.settings.third_image.height }}"
+                  width="{{ block.settings.third_image.width }}"
+                  loading="lazy"
+                  class="motion-reduce"
+                  is="image-lazy"
+                >
+              {% else %}
+                {{ 'product-3' | placeholder_svg_tag: 'placeholder-svg' }}
+              {% endif %}
+            </a>
+          </div>
+
+        </div>
+      {%- endfor -%}
+
+      <div class="cis__content">
+        {%- unless section.settings.title == blank -%}
+          <div class="section__header section__header--vertical title-wrapper-with-link" style="justify-content: {{ section.settings.heading_alignment }};">
+            <h2 id="SectionHeading-{{ section.id }}" class="main-title collection-list-title inline-richtext {{ section.settings.heading_size }}" style="text-align: {{ section.settings.heading_alignment }}">
+              {{ section.settings.title }}
+            </h2>
+          </div>
+        {%- endunless -%}
+
+        <div class="cis__titles">
+          {%- for block in section.blocks -%}
+            <div class="block">
+              <a 
+                id="collection_{{- block.id -}}" 
+                class="cis__link hxxl"
+                {% if block.settings.collection == blank %}
+                  role="link" aria-disabled="true"
+                {% else %}
+                  href="{{ block.settings.collection.url }}"
+                {% endif %}
+                data-index="{{ forloop.index0 }}"
+              >
+                {%- if block.settings.title != blank -%}
+                  {{- block.settings.title -}}
+                {%- elsif block.settings.collection != blank -%}
+                  {{- block.settings.collection.title | escape -}}
+                {%- else -%}
+                  {{- 'onboarding.collection_title' | t -}}
+                {%- endif -%}
+              </a>
+            </div>
+          {%- endfor -%}
+        </div>
+
+      </div>
+    </collection-image-showcase>
+  </div>
+</div>
+{% if section.settings.bkgimage != blank %}
+<style type="text/css">
+  #section-{{ section.id }}.section--collection-image-showcase { background-image: url('{{ section.settings.bkgimage | img_url:'master' }}');}
+</style>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:sections.collection-image-showcase.name",
+  "tag": "section",
+  "class": "section section-collection-image-showcase",
+  "max_blocks": 6,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "options": [
+        {
+          "value": "full_bleed",
+          "label": "t:sections.all.layout.options__1.label"
+        },
+        {
+          "value": "grid",			  
+          "label": "t:sections.all.layout.options__2.label"
+        }
+      ],
+      "default": "grid",
+      "label": "t:sections.all.layout.label"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "default": "t:sections.collection-image-showcase.settings.title.default",
+      "label": "t:sections.collection-list.settings.title.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "t:sections.collapsible_content.settings.heading_alignment.label",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.collapsible_content.settings.heading_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.collapsible_content.settings.heading_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.collapsible_content.settings.heading_alignment.options__3.label"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h0",
+          "label": "t:sections.all.heading_size.options__3.label"
+        }
+      ],
+      "default": "h1",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "background-1"
+    },
+    {
+      "type": "color",
+      "id": "tab_active_color",
+      "label": "t:sections.collection-image-showcase.settings.tab_active_color.label",
+      "default": "#CDFF9A"
+    },
+    {
+      "type": "image_picker",
+      "id": "bkgimage",
+      "label": "t:sections.collection-image-showcase.settings.bkgimage.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 50
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_tab",
+      "name": "t:sections.collection-image-showcase.blocks.collection_tab.name",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.collection-image-showcase.blocks.collection_tab.settings.collection.label"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.collection-image-showcase.blocks.collection_tab.settings.title.label",
+          "default": "t:sections.collection-image-showcase.blocks.collection_tab.settings.title.default",
+          "info": "t:sections.collection-image-showcase.blocks.collection_tab.settings.title.info"
+        },
+		{
+          "type":"image_picker",
+          "id":"first_image",
+          "label": "t:sections.collection-image-showcase.blocks.collection_tab.settings.first_image.label"
+		},
+		{
+          "type":"image_picker",
+          "id":"second_image",
+          "label": "t:sections.collection-image-showcase.blocks.collection_tab.settings.second_image.label"
+		},
+		{
+          "type":"image_picker",
+          "id":"third_image",
+          "label": "t:sections.collection-image-showcase.blocks.collection_tab.settings.third_image.label"
+		}
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.collection-image-showcase.presets.name",
+      "blocks": [
+        {
+          "type": "collection_tab"
+        },
+        {
+          "type": "collection_tab"
+        },
+        {
+          "type": "collection_tab"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

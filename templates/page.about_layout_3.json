@@ -1,0 +1,328 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "rich_text_CpbKWf": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_dGcPRt": {
+          "type": "heading",
+          "settings": {
+            "heading": "ABOUT US",
+            "heading_size": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_dGcPRt"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-ae3e9cb3-d88b-4365-9efe-4fba71eacb8f",
+        "full_width": true,
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
+    "rich_text_EhHtHw": {
+      "type": "rich-text",
+      "blocks": {
+        "caption_HVhkin": {
+          "type": "caption",
+          "settings": {
+            "caption": "Welcome to Sports",
+            "text_style": "subtitle",
+            "text_size": "small"
+          }
+        },
+        "heading_NiAJH7": {
+          "type": "heading",
+          "settings": {
+            "heading": "PERFECT STORE AVAILABLE TO EVERYONE!",
+            "heading_size": "h1"
+          }
+        },
+        "text_B6jc4H": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Over 10 years of experience, we have meticulously curated collections that transcend fleeting trends, embodying a timeless elegance that resonates with our discerning clientele.</p>"
+          }
+        },
+        "button_eLFi8w": {
+          "type": "button",
+          "settings": {
+            "button_label": "",
+            "button_link": "",
+            "button_style_1": "solid",
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "caption_HVhkin",
+        "heading_NiAJH7",
+        "text_B6jc4H",
+        "button_eLFi8w"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 80,
+        "padding_bottom": 40
+      }
+    },
+    "image_banner_fKVj6j": {
+      "type": "image-banner",
+      "settings": {
+        "layout": "grid",
+        "image": "shopify://shop_images/about-lay-3-img-banner.jpg",
+        "mobile_image_2": "shopify://shop_images/about-lay-3-img-banner-m-v.jpg",
+        "image_overlay_opacity": 0,
+        "image_height": "adapt",
+        "desktop_content_position": "middle-center",
+        "show_text_box": true,
+        "desktop_content_alignment": "center",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "center",
+        "stack_images_on_mobile": true,
+        "show_text_below": true
+      }
+    },
+    "count_down_y3dLyy": {
+      "type": "count-down",
+      "blocks": {
+        "column_T4bLRk": {
+          "type": "column",
+          "settings": {
+            "number_of_count": "500",
+            "title": "PRODUCTS FOR SALE",
+            "text": "<p>That's why we strive to offer a diverse range of products that cater to all styles.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_baTkkz": {
+          "type": "column",
+          "settings": {
+            "number_of_count": "4500",
+            "title": "HAPPY CUSTOMER",
+            "text": "<p>We pride ourselves on creating great products and experiences with our valued customers.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_MUXekw": {
+          "type": "column",
+          "settings": {
+            "number_of_count": "100",
+            "title": "PARTNER BRAND",
+            "text": "<p>Partner with brands that share our values, striving to protect our environment.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_T4bLRk",
+        "column_baTkkz",
+        "column_MUXekw"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "heading_alignment": "left",
+        "image_width": "third",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "center",
+        "background_style": "none",
+        "background_color": "#faf6f1",
+        "text_color": "#101010",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "full_width": false,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "divider_npfaVB": {
+      "type": "divider",
+      "settings": {
+        "border_color": "#ededed",
+        "color_scheme": "",
+        "full_width": false,
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
+    },
+    "custom_multicolumn_list_8XPJWy": {
+      "type": "custom-multicolumn-list",
+      "blocks": {
+        "column_4CdcqK": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/about-lay-3-custom-multicolumn-img-1.jpg",
+            "title": "EXPERT TRAINING",
+            "text": "<p>Expert sports training is a systematic approach to enhancing athletic performance, utilizing tailored methods and principles specific to the sport and the individual athlete.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_w9eha8": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/about-lay-3-custom-multicolumn-img-2.jpg",
+            "title": "YOUR SPORTING DREAMS",
+            "text": "<p>Ah, \"Your Sporting Dreams\"! That sounds like a prompt to imagine what my aspirations might be if I were capable of having them in the world of sports.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_fLHNi6": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/about-lay-3-custom-multicolumn-img-3.jpg",
+            "title": "UNLOCK YOUR ATHLETES",
+            "text": "<p>Recognizing that each athlete has unique strengths, weaknesses, and responses to training. Programs should be tailored to their specific needs and goals.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_4CdcqK",
+        "column_w9eha8",
+        "column_fLHNi6"
+      ],
+      "settings": {
+        "title": "WHY CHOOSE US",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "image_width": "full",
+        "custom_width": 30,
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "none",
+        "column_bkg_color": "#efefef",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "solid",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 80,
+        "padding_bottom": 56
+      }
+    },
+    "rich_text_Raihqd": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_UbmpLw": {
+          "type": "heading",
+          "settings": {
+            "heading": "",
+            "heading_size": "h1"
+          }
+        },
+        "text_JWR8xz": {
+          "type": "text",
+          "settings": {
+            "text": "<p>“ Sports will become an example of the responsible business model by doing business with kindness, profit and bringing practical and long-term values to customers, employees, partners, the community for the environment and for shareholders ”</p>"
+          }
+        },
+        "caption_cKjJEh": {
+          "type": "caption",
+          "settings": {
+            "caption": "Brayden Williams, CEO & Founder Sports",
+            "text_style": "subtitle",
+            "text_size": "small"
+          }
+        }
+      },
+      "block_order": [
+        "heading_UbmpLw",
+        "text_JWR8xz",
+        "caption_cKjJEh"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-ae3e9cb3-d88b-4365-9efe-4fba71eacb8f",
+        "full_width": true,
+        "padding_top": 32,
+        "padding_bottom": 56
+      }
+    },
+    "multirow_nCRTfM": {
+      "type": "multirow",
+      "blocks": {
+        "row_TqKnxF": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/about-lay-3-mutirow-1.jpg",
+            "caption": "OUR FACTORIES",
+            "heading": "THE BEST PRODUCT",
+            "text": "<p>We spend months finding the best factories around the world—the same ones that produce your favorite designer labels. We visit them often and build strong personal relationships with the owners. Each factory is given a compliance audit to evaluate factors like fair wages.</p>",
+            "button_label": "LEARN MORE",
+            "button_link": "#"
+          }
+        },
+        "row_qT8G6M": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/about-lay-3-mutirow-2.jpg",
+            "caption": "OUR QUALITY",
+            "heading": "TIMELESS PRODUCTS",
+            "text": "<p>At Sports, we’re not big on trends. We want you to wear our pieces for years, even decades, to come. That’s why we source the finest materials and factories for our timeless products— like our Grade-A cashmere sweaters, Italian shoes, and Peruvian Pima tees.</p>",
+            "button_label": "LEARN MORE",
+            "button_link": "#"
+          }
+        }
+      },
+      "block_order": [
+        "row_TqKnxF",
+        "row_qT8G6M"
+      ],
+      "settings": {
+        "image_height": "adapt",
+        "desktop_image_width": "medium",
+        "heading_size": "h1",
+        "text_style": "body",
+        "button_style": "solid",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "image_layout": "alternate-left",
+        "section_color_scheme": "",
+        "row_color_scheme": "",
+        "mobile_content_alignment": "left",
+        "padding_top": 80,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_CpbKWf",
+    "rich_text_EhHtHw",
+    "image_banner_fKVj6j",
+    "count_down_y3dLyy",
+    "divider_npfaVB",
+    "custom_multicolumn_list_8XPJWy",
+    "rich_text_Raihqd",
+    "multirow_nCRTfM"
+  ]
+}

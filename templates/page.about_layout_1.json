@@ -1,0 +1,418 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-73991b54-b71b-4542-bbab-4c6d3a90c403",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "parallax_PVEayx": {
+      "type": "parallax",
+      "settings": {
+        "parallax_image": "shopify://shop_images/about-lay-1-parallax.jpg",
+        "mobile_parallax_image": "shopify://shop_images/about-lay-1-parallax-m-v.jpg",
+        "title": "ABOUT US",
+        "sub_title": "",
+        "button_label": "",
+        "button_link": "",
+        "text_color": "#ffffff",
+        "desktop_content_position": "middle-center",
+        "desktop_content_alignment": "center",
+        "mobile_content_alignment": "center",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "f669d7ea-1643-46b7-94d0-4e4adc864320": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--20627963937074__f669d7ea-1643-46b7-94d0-4e4adc864320-heading-1": {
+          "type": "heading",
+          "settings": {
+            "heading": "ABOUT ME!",
+            "heading_size": "h2"
+          }
+        },
+        "template--20627963937074__f669d7ea-1643-46b7-94d0-4e4adc864320-text-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Egestas congue quisque egestas diam in arcu. Elementum sagittis vitae et leo duis. Pretium nibh ipsum consequat nisl vel pretium lectus quam id. Pulvinar neque laoreet suspendisse interdum consectetur.</p>",
+            "text_style": "body"
+          }
+        },
+        "template--20627963937074__f669d7ea-1643-46b7-94d0-4e4adc864320-button-1": {
+          "type": "button",
+          "settings": {
+            "button_label": "VIEW MORE",
+            "button_link": "#",
+            "button_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "template--20627963937074__f669d7ea-1643-46b7-94d0-4e4adc864320-heading-1",
+        "template--20627963937074__f669d7ea-1643-46b7-94d0-4e4adc864320-text-1",
+        "template--20627963937074__f669d7ea-1643-46b7-94d0-4e4adc864320-button-1"
+      ],
+      "settings": {
+        "class_name": "",
+        "image": "shopify://shop_images/about-lay-1-img.jpg",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "text_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 100,
+        "padding_bottom": 48
+      }
+    },
+    "multicolumn_JJN6DY": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_YaYhy3": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/about-lay-1-icon-1.png",
+            "title": "MADE WITH LOVE",
+            "text": "<p>We handcraft clothes from soft naturalfabrics, perfect for keeping comfortableand cozy.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_MPeJcf": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/about-lay-1-icon-2.png",
+            "title": "INNOVATION & SAFE",
+            "text": "<p>Our clothes are designed to help people create their unique adventures and make meaningful discoveries.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_TjRgeK": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/about-lay-1-icon-3.png",
+            "title": "ECO FRIENDLY",
+            "text": "<p>We make sure that each item we produce respects the environment, ensuring that the planet is not harmed.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_YaYhy3",
+        "column_MPeJcf",
+        "column_TjRgeK"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "image_width": "third",
+        "custom_width": 30,
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "center",
+        "background_style": "none",
+        "column_bkg_color": "#efefef",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "solid",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 12
+      }
+    },
+    "image_with_icons_MDF73t": {
+      "type": "image-with-icons",
+      "blocks": {
+        "heading_ibzb38": {
+          "type": "heading",
+          "settings": {
+            "heading": "SPORTS WORK AND QUALITY",
+            "heading_size": "h1"
+          }
+        },
+        "text_W4GR7W": {
+          "type": "text",
+          "settings": {
+            "text": "",
+            "text_style": "body"
+          }
+        },
+        "icon_with_text_VJgy6J": {
+          "type": "icon-with-text",
+          "settings": {
+            "icon": "shopify://shop_images/about-lay-1-img-with-icon-icon-1.png",
+            "heading": "MATERIAL",
+            "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+          }
+        },
+        "icon_with_text_tAp4Dm": {
+          "type": "icon-with-text",
+          "settings": {
+            "icon": "shopify://shop_images/about-lay-1-img-with-icon-icon-2.png",
+            "heading": "DESIGN",
+            "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+          }
+        },
+        "icon_with_text_kragLq": {
+          "type": "icon-with-text",
+          "settings": {
+            "icon": "shopify://shop_images/about-lay-1-img-with-icon-icon-3.png",
+            "heading": "QUALITY",
+            "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+          }
+        }
+      },
+      "block_order": [
+        "heading_ibzb38",
+        "text_W4GR7W",
+        "icon_with_text_VJgy6J",
+        "icon_with_text_tAp4Dm",
+        "icon_with_text_kragLq"
+      ],
+      "settings": {
+        "class_name": "one-column",
+        "custom_page_width": 1300,
+        "image": "shopify://shop_images/about-lay-1-img-with-icon-img.png",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 52,
+        "padding_bottom": 100
+      }
+    },
+    "ae0f69b9-8d77-4132-bc45-5023d341eb82": {
+      "type": "image-banner",
+      "blocks": {
+        "template--20627963937074__ae0f69b9-8d77-4132-bc45-5023d341eb82-heading-1": {
+          "type": "heading",
+          "settings": {
+            "heading": "FINDING UNIQUE SPORTS",
+            "heading_size": "h1"
+          }
+        },
+        "template--20627963937074__ae0f69b9-8d77-4132-bc45-5023d341eb82-text-1": {
+          "type": "text",
+          "settings": {
+            "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum non aliquam ex. Sed mattis sagittis placerat cras.",
+            "text_style": "body"
+          }
+        },
+        "template--20627963937074__ae0f69b9-8d77-4132-bc45-5023d341eb82-buttons-1": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "",
+            "button_link_1": "",
+            "button_style_1": "solid",
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "template--20627963937074__ae0f69b9-8d77-4132-bc45-5023d341eb82-heading-1",
+        "template--20627963937074__ae0f69b9-8d77-4132-bc45-5023d341eb82-text-1",
+        "template--20627963937074__ae0f69b9-8d77-4132-bc45-5023d341eb82-buttons-1"
+      ],
+      "settings": {
+        "layout": "grid",
+        "image": "shopify://shop_images/about-lay-1-banner.jpg",
+        "mobile_image_2": "shopify://shop_images/about-lay-1-banner-m-v.jpg",
+        "image_overlay_opacity": 0,
+        "image_height": "medium",
+        "desktop_content_position": "middle-center",
+        "show_text_box": true,
+        "desktop_content_alignment": "center",
+        "color_scheme": "scheme-b80e5483-ba86-4a23-957b-4bac0106e20b",
+        "image_behavior": "none",
+        "mobile_content_alignment": "center-top",
+        "stack_images_on_mobile": true,
+        "show_text_below": false
+      }
+    },
+    "dbc23b1d-b633-4783-868d-b25b10ce7ede": {
+      "type": "meet-the-team",
+      "blocks": {
+        "template--20627963937074__dbc23b1d-b633-4783-868d-b25b10ce7ede-column-1": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/about-lay-1-team-img-1.jpg",
+            "title": "EVELYN",
+            "text": "<p>Product Designer</p>",
+            "link_label": "",
+            "link": "",
+            "social_twitter_link": "",
+            "social_facebook_link": "",
+            "social_pinterest_link": "",
+            "social_instagram_link": "",
+            "social_tiktok_link": "",
+            "social_youtube_link": ""
+          }
+        },
+        "template--20627963937074__dbc23b1d-b633-4783-868d-b25b10ce7ede-column-2": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/about-lay-1-team-img-2.jpg",
+            "title": "JAMES",
+            "text": "<p>Director</p>",
+            "link_label": "",
+            "link": "",
+            "social_twitter_link": "",
+            "social_facebook_link": "",
+            "social_pinterest_link": "",
+            "social_instagram_link": "",
+            "social_tiktok_link": "",
+            "social_youtube_link": ""
+          }
+        },
+        "template--20627963937074__dbc23b1d-b633-4783-868d-b25b10ce7ede-column-3": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/about-lay-1-team-img-3.jpg",
+            "title": "HARPER",
+            "text": "<p>Marketing Manager</p>",
+            "link_label": "",
+            "link": "",
+            "social_twitter_link": "",
+            "social_facebook_link": "",
+            "social_pinterest_link": "",
+            "social_instagram_link": "",
+            "social_tiktok_link": "",
+            "social_youtube_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--20627963937074__dbc23b1d-b633-4783-868d-b25b10ce7ede-column-1",
+        "template--20627963937074__dbc23b1d-b633-4783-868d-b25b10ce7ede-column-2",
+        "template--20627963937074__dbc23b1d-b633-4783-868d-b25b10ce7ede-column-3"
+      ],
+      "settings": {
+        "title": "OUR TEAM",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "solid",
+        "color_scheme": "background-1",
+        "social_icon_color": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 100,
+        "padding_bottom": 35
+      }
+    },
+    "brand_logo_k3ngrY": {
+      "type": "brand-logo",
+      "blocks": {
+        "logo_image_bK9fpp": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/brand-logo-1.png",
+            "link": ""
+          }
+        },
+        "logo_image_ALJaMU": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/brand-logo-2.png",
+            "link": ""
+          }
+        },
+        "logo_image_Rc6Fx6": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/brand-logo-3.png",
+            "link": ""
+          }
+        },
+        "logo_image_pYKDEU": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/brand-logo-4.png",
+            "link": ""
+          }
+        },
+        "logo_image_6YwCXY": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/brand-logo-5.png",
+            "link": ""
+          }
+        },
+        "logo_image_FDRGRH": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/brand-logo-6.png",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_image_bK9fpp",
+        "logo_image_ALJaMU",
+        "logo_image_Rc6Fx6",
+        "logo_image_pYKDEU",
+        "logo_image_6YwCXY",
+        "logo_image_FDRGRH"
+      ],
+      "settings": {
+        "layout": "grid",
+        "title": "",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "image_width": "full",
+        "custom_width": 100,
+        "image_ratio": "adapt",
+        "columns_desktop": 6,
+        "column_alignment": "center",
+        "background_style": "none",
+        "column_bkg_color": "#ffffff",
+        "button_style": "solid",
+        "color_scheme": "",
+        "enable_desktop_slider": true,
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "show_effect": false,
+        "padding_top": 20,
+        "padding_bottom": 32
+      }
+    }
+  },
+  "order": [
+    "main",
+    "parallax_PVEayx",
+    "f669d7ea-1643-46b7-94d0-4e4adc864320",
+    "multicolumn_JJN6DY",
+    "image_with_icons_MDF73t",
+    "ae0f69b9-8d77-4132-bc45-5023d341eb82",
+    "dbc23b1d-b633-4783-868d-b25b10ce7ede",
+    "brand_logo_k3ngrY"
+  ]
+}

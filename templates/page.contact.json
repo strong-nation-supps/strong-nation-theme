@@ -1,0 +1,121 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-73991b54-b71b-4542-bbab-4c6d3a90c403",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "parallax_xhTEL3": {
+      "type": "parallax",
+      "settings": {
+        "parallax_image": "shopify://shop_images/young-woman-standing-in-yoga-pose.jpg",
+        "title": "CONTACT US",
+        "sub_title": "",
+        "button_label": "",
+        "button_link": "",
+        "text_color": "#ffffff",
+        "desktop_content_position": "middle-center",
+        "desktop_content_alignment": "center",
+        "mobile_content_alignment": "center",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "63e84545-2bed-47a8-b557-6b8674fa1904": {
+      "type": "multicolumn",
+      "blocks": {
+        "template--20518683410738__63e84545-2bed-47a8-b557-6b8674fa1904-column-1": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/contact-lay-1-location.png",
+            "title": "HEAD OFFICE",
+            "text": "<p>307, 3rd Floor, Ajmera Sikova Building, Ashoka Silk Mills Lane, LBS Marg, Ghatkopar West, Mumbai-400086.</p>",
+            "link_label": "",
+            "link": "https://maps.app.goo.gl/HwQyjJ1i7zHCwkJR8"
+          }
+        },
+        "template--20518683410738__63e84545-2bed-47a8-b557-6b8674fa1904-column-2": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/contact-lay-1-call.png",
+            "title": "CALL US TODAY !",
+            "text": "<p>+91 79770 74232<br/></p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "template--20518683410738__63e84545-2bed-47a8-b557-6b8674fa1904-column-3": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/contact-lay-1-email.png",
+            "title": "EMAIL ID",
+            "text": "<p>CONTACT@STRONGNATION.IN</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--20518683410738__63e84545-2bed-47a8-b557-6b8674fa1904-column-1",
+        "template--20518683410738__63e84545-2bed-47a8-b557-6b8674fa1904-column-2",
+        "template--20518683410738__63e84545-2bed-47a8-b557-6b8674fa1904-column-3"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "heading_alignment": "left",
+        "image_width": "custom",
+        "custom_width": 30,
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "center",
+        "background_style": "none",
+        "column_bkg_color": "#CDFF9A",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "solid",
+        "color_scheme": "background-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "contact_form_with_image_HhhxgY": {
+      "type": "contact-form-with-image",
+      "settings": {
+        "contact_img": "shopify://shop_images/delivery_image.png",
+        "sub_title": "STRONG NATION SUPPS",
+        "heading": "WE'D LOVE TO HEAR FROM YOU!",
+        "heading_size": "h2",
+        "textarea": "<p>Have Any Questions ? Feel Free to Contact Us !</p>",
+        "color_scheme": "",
+        "caption_bkg_color": "#000000",
+        "caption_text_color": "#f30018",
+        "button_style": "outline",
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "map_iqhHBB": {
+      "type": "map",
+      "settings": {
+        "iframe_code": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.3249589073666!2d72.91369687580655!3d19.093394951425143!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c77733eccf69%3A0x741bf6a29c4a351a!2sAjmera%20Sikova!5e0!3m2!1sen!2sin!4v1763020232615!5m2!1sen!2sin\" width=\"100%\" height=\"650\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade",
+        "full_width": false,
+        "padding_top": 52,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "main",
+    "parallax_xhTEL3",
+    "63e84545-2bed-47a8-b557-6b8674fa1904",
+    "contact_form_with_image_HhhxgY",
+    "map_iqhHBB"
+  ]
+}

@@ -1,0 +1,212 @@
+{%- style -%}
+  :root {
+    --brand-gold: {{ section.settings.accent_color | default: '#D4AF37' }};
+    --brand-white: #ffffff;
+    --text-gray: #e0e0e0;
+    --bg-dark: #000000;
+  }
+
+  .section-{{ section.id }} {
+    background-color: var(--bg-dark);
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  /* --- DESKTOP: 1600PX ALIGNMENT FIX --- */
+  .feature-container-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    max-width: 1600px; /* Constrains content to your site width */
+    margin: 0 auto;
+    height: 100vh;
+    min-height: 800px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, #111 0%, #000 100%);
+  }
+
+  .bg-video-{{ section.id }} {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: auto;
+    height: 80%; /* Scales video to fit within viewport height */
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    object-fit: contain;
+  }
+
+  .hotspot-{{ section.id }} {
+    position: absolute;
+    display: flex;
+    align-items: flex-start;
+    z-index: 10;
+    width: 30%; /* Relative width to avoid overlapping center capsule */
+    max-width: 420px;
+  }
+
+  /* Fixed Alignment Positions based on Screenshot */
+  .item-0 { top: 15%; left: 2%; text-align: left; }
+  .item-1 { top: 20%; right: 2%; flex-direction: row-reverse; text-align: right; }
+  .item-2 { bottom: 25%; left: 2%; text-align: left; }
+  .item-3 { bottom: 18%; right: 2%; flex-direction: row-reverse; text-align: right; }
+
+  .line-wrapper {
+    display: flex;
+    align-items: center;
+    margin-top: 24px; /* Perfectly centers dot with italic H3 */
+    flex-shrink: 0;
+  }
+
+  .line {
+    height: 2px;
+    background-color: var(--brand-gold);
+    width: 200px; /* Exact line length from your request */
+    opacity: 1;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    background: var(--brand-gold);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--brand-gold);
+  }
+
+  .content-box { padding: 0 20px; width: 100%; }
+
+  .content-box h3 {
+    font-size: 2rem; /* Increased for your product page style */
+    color: var(--brand-white);
+    text-transform: uppercase;
+    font-weight: 900;
+    font-style: italic; 
+    margin-bottom: 8px;
+    border-bottom: 3px solid var(--brand-gold);
+    display: inline-block;
+    padding-bottom: 5px;
+    line-height: 1;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+  }
+
+  .content-box p {
+    font-size: 1.1rem;
+    line-height: 1.4;
+    color: var(--text-gray);
+    margin-top: 15px;
+  }
+
+  /* --- MOBILE: OVERFLOW & ALIGNMENT FIX --- */
+  @media (max-width: 1024px) {
+    .feature-container-{{ section.id }} {
+      height: auto;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 40px;
+    }
+
+    .bg-video-{{ section.id }} {
+      position: relative;
+      top: 0; left: 0; transform: none;
+      width: 100%;
+      height: 40vh;
+      margin-bottom: 10px;
+    }
+
+    .line-wrapper { display: none; }
+
+    .hotspot-{{ section.id }} {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      top: auto !important; 
+      left: auto !important; 
+      right: auto !important; 
+      bottom: auto !important;
+      border-bottom: 1px solid #222;
+      text-align: left !important;
+      flex-direction: row !important;
+    }
+
+    .hotspot-{{ section.id }}.hidden-mobile { display: none; }
+
+    .content-box { padding: 0; }
+    
+    .content-box h3 {
+      font-size: 1.3rem;
+      border-bottom: none;
+      padding: 25px 30px;
+      margin: 0;
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    /* Gold Minus indicator from your screenshot */
+    .content-box h3::after {
+      content: '—';
+      color: var(--brand-gold);
+      font-style: normal;
+    }
+
+    .content-box p {
+      padding: 0 30px 30px 30px;
+      font-size: 1.1rem;
+      margin-top: -10px;
+    }
+
+    .view-more-btn {
+      display: block;
+      margin: 30px auto;
+      padding: 16px 50px;
+      background: #000;
+      color: var(--brand-gold);
+      border: 2px solid var(--brand-gold);
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="section-{{ section.id }}">
+  <div class="feature-container-{{ section.id }}">
+    {% if section.settings.video_url != blank %}
+      <video autoplay muted loop playsinline class="bg-video-{{ section.id }}">
+        <source src="{{ section.settings.video_url }}" type="video/mp4">
+      </video>
+    {% endif %}
+
+    {% for block in section.blocks %}
+      <div class="hotspot-{{ section.id }} item-{{ forloop.index0 }} {% if forloop.index > 2 %}hidden-mobile{% endif %}">
+        <div class="content-box">
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </div>
+        <div class="line-wrapper">
+          <div class="line"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+    {% endfor %}
+
+    {% if section.blocks.size > 2 %}
+      <button class="view-more-btn" id="btn-{{ section.id }}" onclick="showItems{{ section.id | replace: '-', '' }}()">View All Ingredients</button>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+  function showItems{{ section.id | replace: '-', '' }}() {
+    document.querySelectorAll('.hotspot-{{ section.id }}.hidden-mobile').forEach(item => {
+      item.style.display = 'block';
+    });
+    document.getElementById('btn-{{ section.id }}').style.display = 'none';
+  }
+</script>

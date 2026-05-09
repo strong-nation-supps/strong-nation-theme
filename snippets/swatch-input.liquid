@@ -1,0 +1,40 @@
+<input
+  type="{{ type | default: 'radio' }}"
+  id="{{ id }}"
+  name="{{ name }}"
+  value="{{ value }}"
+  form="{{ product_form_id }}"
+  class="swatch-input__input{% if visually_disabled %} visually-disabled{% endif %}"
+  {% if checked %}
+    checked
+  {% endif %}
+  {% if disabled %}
+    disabled
+  {% endif %}
+  {% if additional_props %}
+    {{ additional_props }}
+  {% endif %}
+>
+{% assign variant_needed = null %}
+{% for variant in product.variants %}
+  {% if variant.options contains value %}
+    {% assign variant_needed = variant %}
+  {% endif %}
+{% endfor %}
+
+{% if variant_needed.featured_image != blank and section.settings.color_swatch_option == 'image_option' %}
+  <label for="{{ id }}"
+    title="{{ value }}"
+    class="swatch-input__label{% if shape == 'square' %} swatch-input__label--square{% endif %} option-image">
+    <img src="{{ variant_needed.featured_image | img_url }}" alt="{{ variant_needed.title }}" title="{{ value }}">
+  </label>
+{% else %}
+  <label
+      for="{{ id }}"
+      title="{{ value }}"
+      class="swatch-input__label{% if shape == 'square' %} swatch-input__label--square{% endif %}"
+    >
+      {% render 'swatch', swatch: swatch, shape: shape %}
+      {{ help_text }}
+  </label>
+{% endif %}

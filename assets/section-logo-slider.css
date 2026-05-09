@@ -1,0 +1,172 @@
+.logo-slider.first-collection .multicolumn-card__info {
+  padding: 0 !important;
+}
+.logo-slider.secound-collection .multicolumn-card__info h3 {
+  margin: 0;
+}
+.logo-slider .swiper-button-prev {
+  background-image: url(left.svg);
+}
+.logo-slider .swiper-button-next {
+  background-image: url(right.svg);
+}
+.logo-slider .swiper-arrow {
+  background-size: 1.2rem;
+  background-repeat: no-repeat;
+  top: 65%;
+}
+.logo-slider .multicolumn-card__image-wrapper {
+  margin: 0 !important;
+  padding: 0 3.3rem;
+}
+.logo-slider .logo-slider-inner.page-width .cate_slider {
+  display: none;
+  margin: 0 4rem;
+}
+.logo-slider .swiper-container.swiper-initialized {
+  display: block;
+}
+.logo-slider .swiper-arrow {
+  display: block;
+}
+.logo-slider .swiper-button-prev {
+  left: 5rem;
+}
+.logo-slider .swiper-button-next {
+  right: 5rem;
+}
+.logo-slider .multicolumn-card__info .link {
+  font-size: 1.4rem;
+  margin-top: 1.5rem;
+  margin-top: 1rem;
+}
+.logo-slider .multicolumn-card__info {
+  padding: 0;
+}
+.logo-slider .multicolumn-card__info .inline-richtext {
+  margin: 1.8rem 0 0 0;
+}
+.logo-slider .multicolumn-card .link {
+  display: block;
+  color: var(--color-foreground);
+}
+.logo-slider .multicolumn-card__image-wrapper--custom-width {
+  margin: 0 auto !important;
+  padding-top: 0;
+}
+.logo-slider.background-primary .multicolumn-card {
+  padding: 3rem 0 2rem;
+}
+
+@media only screen and (max-width: 1400px) {
+  .logo-slider .logo-slider-inner.page-width .cate_slider {
+    margin: 0 3rem;
+  }
+  .logo-slider .multicolumn-card__image-wrapper {
+    padding: 0 2.8rem;
+  }
+}
+@media only screen and (max-width: 1300px) {
+  .logo-slider .swiper-button-prev {
+    left: 2rem;
+  }
+  .logo-slider .swiper-button-next {
+    right: 2rem;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .logo-slider .logo-slider-inner.page-width .cate_slider {
+    margin: 0 2rem;
+  }
+  .logo-slider .swiper-button-prev {
+    left: 1rem;
+  }
+  .logo-slider .swiper-button-next {
+    right: 1rem;
+  }
+}
+@media only screen and (min-width: 990px) {
+  .logo-slider .grid--5-col-desktop .grid__item {
+    width: calc(20% - var(--grid-desktop-horizontal-spacing));
+    max-width: calc(20% - var(--grid-desktop-horizontal-spacing));
+  }
+  .logo-slider .grid--6-col-desktop .grid__item {
+    width: calc(16.66% - var(--grid-desktop-horizontal-spacing));
+    max-width: calc(16.66% - var(--grid-desktop-horizontal-spacing));
+  }
+  .logo-slider .grid--7-col-desktop .grid__item {
+    width: calc(14.28% - var(--grid-desktop-horizontal-spacing));
+    max-width: calc(14.28% - var(--grid-desktop-horizontal-spacing));
+  }
+  .logo-slider .grid--8-col-desktop .grid__item {
+    width: calc(12.5% - var(--grid-desktop-horizontal-spacing));
+    max-width: calc(12.5% - var(--grid-desktop-horizontal-spacing));
+  }
+  .logo-slider .grid--9-col-desktop .grid__item {
+    width: calc(11.11% - var(--grid-desktop-horizontal-spacing));
+    max-width: calc(11.11% - var(--grid-desktop-horizontal-spacing));
+  }
+  .logo-slider .grid--10-col-desktop .grid__item {
+    width: calc(10% - var(--grid-desktop-horizontal-spacing));
+    max-width: calc(10% - var(--grid-desktop-horizontal-spacing));
+  }
+}
+@media only screen and (max-width: 989px) {
+  .logo-slider .grid--3-col-tablet-down .grid__item {
+    width: calc(33.33% - var(--grid-mobile-horizontal-spacing));
+    max-width: calc(33.33% - var(--grid-mobile-horizontal-spacing));
+  }
+  .logo-slider .grid--4-col-tablet-down .grid__item {
+    width: calc(25% - var(--grid-mobile-horizontal-spacing));
+    max-width: calc(25% - var(--grid-mobile-horizontal-spacing));
+  }
+}
+@media only screen and (max-width: 989px) {
+  .logo-slider .multicolumn-card__info .link {
+    font-size: 1.3rem;
+  }
+  .logo-slider .cate_slider {
+    margin: 0;
+  }
+  .logo-slider .multicolumn-card__image-wrapper {
+    padding: 0 2rem;
+  }
+}
+@media only screen and (max-width: 749px) {
+  .logo-slider .swiper-arrow {
+    background-color: #fff;
+  }
+  .logo-slider .multicolumn-card__info .link {
+    font-size: 1.2rem;
+  }
+}
+
+/* logo-slider */
+.logo-slider .logo-slider-inner.page-width .cate_slider {
+  display: block;
+  margin: 0;
+}
+.logo-slider .media {
+  padding-bottom: /*100%*/ 45.871559633% !important;
+}
+.logo-slider .media > img {
+  object-fit: contain;
+  filter: saturate(0);
+  transition: all 0.3s ease-in-out 0s;
+}
+.logo-slider .multicolumn-card:hover .media > img {
+  /*filter: saturate(1);*/
+  filter: none;
+  transition: all 0.3s ease-in-out 0s;
+}
+
+@media only screen and (min-width: 990px) {
+  .logo-slider .title-wrapper-with-link {
+    margin-bottom: 4rem;
+  }
+}
+
+.logo-slider .logo-slider-inner.full-width {
+  padding-left: 0;
+  padding-right: 0;
+}
